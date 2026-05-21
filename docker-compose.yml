@@ -1,0 +1,12 @@
+# Reference Portainer stack for a site. Replace OWNER/REPO and the config path
+# with your values, and keep any volumes/env your existing HA container uses.
+services:
+  homeassistant:
+    container_name: homeassistant
+    image: ghcr.io/OWNER/REPO:latest
+    network_mode: host
+    restart: unless-stopped
+    privileged: true
+    volumes:
+      - /PATH/TO/config:/config
+      - /etc/localtime:/etc/localtime:ro
